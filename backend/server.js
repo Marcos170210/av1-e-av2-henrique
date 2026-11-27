@@ -5,8 +5,12 @@ const authRoutes = require('./src/routes/authRoutes');
 const dispositivoRoutes = require('./src/routes/dispositivoRoutes');
 
 const app = express();
+const origensPermitidas = (process.env.CORS_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173')
+  .split(',')
+  .map((origem) => origem.trim())
+  .filter(Boolean);
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }));
+app.use(cors({ origin: origensPermitidas }));
 app.use(express.json());
 
 app.get('/api', (req, res) => {

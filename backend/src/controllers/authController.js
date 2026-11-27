@@ -56,6 +56,8 @@ async function entrar(req, res) {
       { expiresIn: process.env.JWT_EXPIRES_IN || '8h' },
     );
 
+    await prisma.acesso.create({ data: { usuarioId: usuario.id } });
+
     res.json({
       mensagem: 'Login realizado com sucesso.',
       token,

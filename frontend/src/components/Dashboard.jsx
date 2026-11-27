@@ -97,7 +97,7 @@ function Dashboard({ usuario, token, aoLogout }) {
             <p className="eyebrow">PAINEL PRINCIPAL</p>
             <h1>Meus dispositivos</h1>
           </div>
-          <button className="botao-principal adicionar" type="button" onClick={novo}>+ Adicionar dispositivo</button>
+          <button className="botao-principal adicionar" type="button" onClick={novo} aria-label="Adicionar dispositivo" title="Adicionar dispositivo">+ Adicionar dispositivo</button>
         </div>
 
         <div className="cards-resumo">

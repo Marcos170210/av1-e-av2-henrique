@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -14,6 +14,7 @@ model Usuario {
   senha      String
   criadoEm   DateTime     @default(now())
   dispositivos Dispositivo[]
+  acessos    Acesso[]
 }
 
 model Dispositivo {
@@ -28,4 +29,13 @@ model Dispositivo {
   usuario     Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   criadoEm    DateTime @default(now())
   atualizadoEm DateTime @updatedAt
+}
+
+model Acesso {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  criadoEm  DateTime @default(now())
+
+  @@index([usuarioId, criadoEm])
 }

@@ -6,7 +6,7 @@ Aplicação full-stack para cadastro, autenticação e gerenciamento de disposit
 
 - Frontend: React, JavaScript, JSX, Vite e CSS próprio
 - Backend: Node.js, Express e JWT
-- Banco de dados: SQLite
+- Banco de dados: MySQL/MariaDB do XAMPP
 - ORM: Prisma
 - Segurança: bcrypt para hash de senhas
 
@@ -32,7 +32,7 @@ projeto-iot/
 
 ## Instalação
 
-Requisitos: Node.js 18 ou superior.
+Requisitos: Node.js 18 ou superior e XAMPP com o MySQL iniciado.
 
 ### 1. Backend
 
@@ -40,9 +40,12 @@ Requisitos: Node.js 18 ou superior.
 cd backend
 npm install
 Copy-Item .env.example .env
+& 'C:\xampp\mysql\bin\mysql.exe' -u root -e "CREATE DATABASE IF NOT EXISTS nexus_iot CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 npm run db
 npm start
 ```
+
+O comando cria o banco `nexus_iot` no MariaDB do XAMPP. Se o usuário `root` tiver senha, ajuste `DATABASE_URL` no arquivo `backend/.env` para incluí-la.
 
 API: `http://localhost:3001/api`
 
@@ -91,4 +94,4 @@ Todas as rotas abaixo são protegidas por `Authorization: Bearer TOKEN`.
 
 ## Persistência
 
-O banco SQLite fica em `backend/prisma/dev.db`. Os dados permanecem armazenados após reiniciar o servidor.
+O banco `nexus_iot` do XAMPP guarda as contas cadastradas (com senhas protegidas por hash), os dispositivos criados/alterados e cada login bem-sucedido. Os dados permanecem armazenados após reiniciar o servidor. Dispositivos e registros de login são vinculados ao usuário; ao excluir uma conta, esses registros também são removidos.
